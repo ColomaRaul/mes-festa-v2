@@ -30,3 +30,13 @@ func (h *OrganizationHandler) Create(c *gin.Context) {
 
 	c.JSON(http.StatusCreated, org)
 }
+
+func (h *OrganizationHandler) GetAll(c *gin.Context) {
+	orgs, err := h.repo.GetAll()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch organizations"})
+		return
+	}
+
+	c.JSON(http.StatusOK, orgs)
+}

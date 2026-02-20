@@ -33,6 +33,7 @@ func main() {
 
 	// Organization routes
 	router.POST("/organization", orgHandler.Create)
+	router.GET("/organization", orgHandler.GetAll)
 
 	router.Run()
 }
