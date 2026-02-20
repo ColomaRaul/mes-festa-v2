@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS organization;
+DROP EXTENSION IF EXISTS "uuid-ossp";
