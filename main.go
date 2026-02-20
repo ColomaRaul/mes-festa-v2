@@ -2,6 +2,8 @@ package main
 
 import (
 	"log"
+	"mes-festa-v2/internal/handler"
+	"mes-festa-v2/internal/repository"
 	"mes-festa-v2/pkg/database"
 	"net/http"
 
@@ -18,11 +20,19 @@ func main() {
 	// Initialize Database
 	database.InitDB()
 
+	// Setup repositories and handlers
+	orgRepo := repository.NewOrganizationRepository(database.DB)
+	orgHandler := handler.NewOrganizationHandler(orgRepo)
+
 	router := gin.Default()
 	router.GET("/ping", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"message": "pong",
 		})
 	})
+
+	// Organization routes
+	router.POST("/organization", orgHandler.Create)
+
 	router.Run()
 }
